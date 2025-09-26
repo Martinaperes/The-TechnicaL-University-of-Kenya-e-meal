@@ -1,0 +1,33 @@
+# Laravel & PHP
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/bootstrap/cache/*
+/.env
+/.env.backup
+/.env.production
+
+# IDE & Editor
+/.idea
+/.vscode
+/.fleet
+/.zed
+/.nova
+/.phpunit.cache
+.phpunit.result.cache
+.phpactor.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Allow meals images to be tracked
+!/storage/app/public/meals
+!/storage/app/public/meals/*
