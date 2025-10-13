@@ -6,16 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\MenuItem;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Services\ImageUploadService; 
 
 class AdminMenuController extends Controller
 {
+    protected $imageService;
+
+    
+    
+
+    public function __construct(ImageUploadService $imageService)
+    {
+        $this->imageService = $imageService;
+    }
+
     /**
      * Display a listing of the menu items.
      */
     public function index()
     {
-        $menuItems = MenuItem::with('category')->paginate(10); // Increased to 10 for better display
+        $menuItems = MenuItem::with('category')->paginate(10);
         $categories = Category::all();
         return view('admin.menu.index', compact('menuItems', 'categories'));
     }
@@ -45,12 +55,11 @@ class AdminMenuController extends Controller
 
         $data = $request->all();
 
-        // Handle image upload
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('menu_items', 'public');
+            $data['image'] = $this->imageService->upload($request->file('image'));
         }
 
-        // Set default availability if not provided
+        // Default availability
         $data['is_available'] = $request->has('is_available') ? $request->is_available : true;
 
         MenuItem::create($data);
@@ -83,13 +92,10 @@ class AdminMenuController extends Controller
 
         $data = $request->all();
 
-        // Handle image upload
+        // 
         if ($request->hasFile('image')) {
-            // Delete old image if exists
-            if ($menuItem->image) {
-                Storage::disk('public')->delete($menuItem->image);
-            }
-            $data['image'] = $request->file('image')->store('menu_items', 'public');
+            $this->imageService->delete($menuItem->image);
+            $data['image'] = $this->imageService->upload($request->file('image'));
         }
 
         $menuItem->update($data);
@@ -102,11 +108,8 @@ class AdminMenuController extends Controller
      */
     public function destroy(MenuItem $menuItem)
     {
-        // Delete image if exists
-        if ($menuItem->image) {
-            Storage::disk('public')->delete($menuItem->image);
-        }
-
+        // ✅ Use service for image deletion
+        $this->imageService->delete($menuItem->image);
         $menuItem->delete();
 
         return redirect()->route('admin.menu.index')->with('success', 'Menu item deleted successfully!');
