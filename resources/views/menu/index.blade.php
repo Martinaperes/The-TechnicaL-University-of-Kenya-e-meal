@@ -8,7 +8,7 @@
              class="absolute inset-0 w-full h-full object-cover opacity-40">
 
         <div class="relative z-10 p-12 text-center">
-            <h1 class="text-5xl font-extrabold mb-4">Our Delicious Menu</h1>
+            <h1 class="text-5xl font-extrabold mb-4">Our Delicious and Palatable Menu</h1>
             <p class="text-lg max-w-2xl mx-auto">
                 Fresh, affordable, and tasty meals prepared for the Technical University of Kenya community.  
                 Choose from breakfast, lunch, snacks, and refreshing drinks.
